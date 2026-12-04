@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using ZombieParty.Models;
 using ZombieParty.Models.Data;
@@ -7,6 +8,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Injecter la localisation ICI
 #region Localizer configuration
+CultureInfo[] supportedCultures = new[]
+{
+    new CultureInfo("en-US"),
+    new CultureInfo("fr-CA")
+};
 
 
 #endregion
@@ -15,6 +21,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<ZombiePartyDbContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")).UseLazyLoadingProxies());
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Injecter la localisation ICI
+#region Localizer configuration
+CultureInfo[] supportedCultures = new[]
+{
+    new CultureInfo("en-US"),
+    new CultureInfo("fr-CA")
+};
+#endregion
 
 
 var app = builder.Build();
