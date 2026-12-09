@@ -19,6 +19,8 @@ CultureInfo[] supportedCultures = new[]
 
 
 #endregion
+builder.Services.AddLocalization(options =>
+    options.ResourcesPath = "Resources");
 
 // Add services to the container.
 builder.Services.AddControllersWithViews().AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
